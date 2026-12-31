@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aleena — Creative Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="transition.css">
+  <link rel="stylesheet" href="resume.css">
+  <link rel="stylesheet" href="kiwi.css">
+</head>
+<body>
+  <nav class="menu" aria-label="Main navigation">
+    <a href="#home">HOME</a>
+    <a href="portfolio.html" data-transition data-label="Portfolio">PORTFOLIO</a>
+    <a href="portfolio.html#about" data-transition data-label="About">ABOUT</a>
+    <a href="portfolio.html#contact" data-transition data-label="Contact">CONTACT</a>
+  </nav>
+  <main class="hero" id="home">
+    <div class="copy">
+      <p class="hi">HI, I'M</p>
+      <h1>Aleena<span class="slice"></span></h1>
+      <p class="intro">Blending creativity with strategy to develop social media content that tells compelling stories, builds communities, and supports brand growth.</p>
+      <div class="btns">
+        <a class="g" href="portfolio.html" data-transition data-label="Portfolio">View portfolio ↗</a>
+        <a class="d" id="resumeBtn" href="assets/resume/Aleena_Vahab_CV.pdf">Resume</a>
+        <a href="https://www.instagram.com/reel/DhfsIyMiFZe/?fqnt=MTc0cGwwemxqbGRhag==" target="_blank" rel="noopener">▶ Watch video</a>
+      </div>
+    </div>
+    <div class="wrap"><div id="stage">
+      <img src="assets/kiwi/hero.webp" width="1920" height="1080" alt="Aleena asleep, surrounded by miniature versions of herself at work">
+      <canvas width="1920" height="1080"></canvas><b id="label" hidden></b>
+    </div></div>
+  </main>
+  <div class="page-wipe" aria-hidden="true"><span class="wipe-label"></span></div>
+  <script src="transition.js"></script>
+  <script src="resume.js"></script>
+  <script src="kiwi.js"></script>
+</body>
+</html>
