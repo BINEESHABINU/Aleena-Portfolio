@@ -55,7 +55,30 @@
   });
 
   playBtn.addEventListener('click', () => { if (current) start(); });
-  items.forEach((it) => it.addEventListener('click', () => select(it, true)));
+  const small = matchMedia('(max-width: 980px)');
+  let inline = null;
+  function closeInline() {
+    if (!inline) return;
+    inline.video.pause(); inline.video.removeAttribute('src'); inline.video.load();
+    inline.box.remove(); inline.item.classList.remove('is-open'); inline = null;
+    list.classList.remove('has-inline'); side.classList.remove('has-inline');
+  }
+  function openInline(item) {
+    closeInline(); video.pause();
+    const box = document.createElement('div'), player = document.createElement('video');
+    box.className = 'vr-inline';
+    player.controls = true; player.playsInline = true; player.setAttribute('playsinline', '');
+    player.poster = item.dataset.poster || ''; player.src = item.dataset.src;
+    box.appendChild(player); item.after(box);
+    item.classList.add('is-open'); list.classList.add('has-inline'); side.classList.add('has-inline');
+    inline = { box, video: player, item };
+    player.play().catch(() => {});          // if blocked, the controls stay for a second tap
+    requestAnimationFrame(() => { box.scrollIntoView({ block: 'center', behavior: 'smooth' }); update(); });
+  }
+  items.forEach((it) => it.addEventListener('click', () => (small.matches ? openInline(it) : select(it, true))));
+  filters.forEach((f) => f.addEventListener('click', closeInline));
+  small.addEventListener('change', closeInline);
+  video.addEventListener('play', closeInline);
 
   /* ---- filters ---- */
   filters.forEach((f) => f.addEventListener('click', () => {
@@ -92,7 +115,7 @@
 
   // pause the video when the section leaves the screen
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) video.pause(); }), { threshold: 0.1 }).observe(root);
+    new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) { video.pause(); if (inline) inline.video.pause(); } }), { threshold: 0.1 }).observe(root);
   }
 
   select(items[0], false);

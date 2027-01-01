@@ -155,3 +155,18 @@
   .vr-item, .vr-list { animation: none; scroll-behavior: auto; }
   .vr-thumb img, .vr-play { transition: none; }
 }
+
+/* small screens: player opens in the place of the tapped item */
+.vr-item.is-open { display: none !important; }
+.vr-inline { flex: none; width: 100%; border-radius: 16px; overflow: hidden; background: #000; }
+.vr-inline video { display: block; width: 100%; height: min(70vh, 560px); height: min(70svh, 560px); min-height: 220px; object-fit: contain; }
+@media (max-width: 980px) { .vr-list.has-inline { max-height: 80vh !important; max-height: 80svh !important; height: auto !important; -webkit-mask-image: none !important; mask-image: none !important; } }
+@media (max-width: 980px) {
+  .vr-side.has-inline { height: auto; }
+  .vr-list.has-inline { grid-auto-rows: max-content; }
+  .vr-list.has-inline .vr-item { height: 96px; }
+}
+@media (max-width: 980px) {
+  .vr-side.has-inline .vr-list { position: static; height: auto !important; max-height: none !important; overflow: visible; }
+  .vr-side.has-inline .vr-arrow { display: none; }
+}

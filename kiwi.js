@@ -17,29 +17,23 @@ const areas=[
  const path=new Path2D();p.forEach((v,i)=>{if(!(i%2))path[i?'lineTo':'moveTo'](v,p[i+1])});path.closePath();
  return{name,path,x,y,w:Math.max(...xs)-x,h:Math.max(...ys)-y,on:false,stop:false};
 });
-const head={x:812,y:180,w:716,h:560,on:false};
+const head={on:false};
+// soft cut-outs that follow only what really moves, so still things (laptop, books) get no border
+const cut={"social": [679, 357, 174, 368], "graphic": [659, 736, 211, 257], "video": [951, 692, 576, 388], "ai": [1397, 575, 292, 415], "ads": [1366, 352, 539, 453], "head": [802, 195, 868, 565]};
+const shape=(a,k)=>{const [x,y,w,h]=cut[k];a.box={x,y,w,h};a.mask=Object.assign(new Image(),{src:'assets/kiwi/mask-'+k+'.png'});};
+['social','graphic','video','ai','ads'].forEach((k,i)=>shape(areas[i],k));shape(head,'head');
 
 // soft-edged cut-out of the current video frame
 function soft(a,v){
-  if(v.readyState<2)return;
-  if(!a.c){
-    a.c=Object.assign(document.createElement('canvas'),{width:a.w,height:a.h});
-    a.m=Object.assign(document.createElement('canvas'),{width:a.w,height:a.h});
-    const m=a.m.getContext('2d');
-    if(a.path){                       // soft edge via shadow (works in Safari)
-      m.shadowColor='#000';m.shadowBlur=14;m.shadowOffsetX=4000;
-      m.translate(-4000-a.x,-a.y);m.fill(a.path);
-    }else{
-      m.shadowColor='#000';m.shadowBlur=40;m.shadowOffsetX=4000;
-      m.fillRect(-4000+30,30,a.w-60,a.h-60);
-    }
-  }
-  const c=a.c.getContext('2d'),k=v.videoWidth/1920;
+  if(v.readyState<2||!a.mask.complete||!a.mask.naturalWidth)return;
+  const b=a.box,k=v.videoWidth/1920;
+  a.c=a.c||Object.assign(document.createElement('canvas'),{width:b.w,height:b.h});
+  const c=a.c.getContext('2d');
   c.globalCompositeOperation='source-over';
-  c.drawImage(v,a.x*k,a.y*k,a.w*k,a.h*k,0,0,a.w,a.h);
+  c.drawImage(v,b.x*k,b.y*k,b.w*k,b.h*k,0,0,b.w,b.h);
   c.globalCompositeOperation='destination-in';
-  c.drawImage(a.m,0,0);
-  ctx.drawImage(a.c,a.x,a.y);
+  c.drawImage(a.mask,0,0);
+  ctx.drawImage(a.c,b.x,b.y);
 }
 
 const bird={x:1450,y:200},home={x:1480,y:190};
@@ -85,6 +79,7 @@ function release(){if(!drop)drop={...beak(),vx:0,vy:0,hit:false};}
 
 function tick(t){
   if(!visible)return;
+  if(document.querySelector('.page-wipe.cover')){lastT=t;minis.pause();face.pause();requestAnimationFrame(tick);return;}
   const dt=Math.min((t-lastT)/16.7,3)||1;lastT=t;
 
   const near=mouse?miniAt(mouse):null;
@@ -99,6 +94,7 @@ function tick(t){
   if(minis.currentTime<minis.lastTime)areas.forEach(a=>{if(a.stop)a.on=a.stop=false});
   minis.lastTime=minis.currentTime;
   if(!areas.some(a=>a.on))minis.pause();
+  else if(minis.paused)minis.play().catch(()=>{});
 
   const idle=!calm&&t-moved>4000;
   let goal=mouse&&!idle?{x:mouse.x-face_*125,y:mouse.y-10}:{...home};
@@ -117,6 +113,7 @@ function tick(t){
   }
 
   ctx.clearRect(0,0,1920,1080);
+  if(head.on&&face.paused&&!face.ended)face.play().catch(()=>{});
   if(head.on){soft(head,face);if(face.ended)head.on=false;}
   areas.forEach(a=>a.on&&soft(a,minis));
 

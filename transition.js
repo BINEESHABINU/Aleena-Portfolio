@@ -1,37 +1,67 @@
 // Page transition between index.html and portfolio.html
-const wipe = document.querySelector('.page-wipe');
-const label = wipe.querySelector('.wipe-label');
+(() => {
+  const root = document.documentElement;
+  const wipe = document.querySelector('.page-wipe');
+  const text = wipe.querySelector('.wipe-label');
+  let going, failsafe;
 
-// New page just loaded after a transition: start covered, then slide away
-if (sessionStorage.getItem('wipe') === '1') {
-  sessionStorage.removeItem('wipe');
-  label.textContent = sessionStorage.getItem('wipeLabel') || '';
-  wipe.classList.add('enter');
-  requestAnimationFrame(() => requestAnimationFrame(() => {
-    wipe.classList.remove('enter');
-    wipe.classList.add('leave');
-    setTimeout(() => {
+  // remove every covering state at once, without animating
+  function reset() {
+    clearTimeout(going);
+    clearTimeout(failsafe);
+    wipe.style.transition = 'none';
+    wipe.classList.remove('cover', 'leave');
+    root.classList.remove('wipe-in');
+    void wipe.offsetWidth;
+    wipe.style.transition = '';
+  }
+
+  // arrived through a transition: already covered by the <head> script, so slide away
+  if (root.classList.contains('wipe-in')) {
+    text.textContent = root.dataset.wipeLabel || '';
+    // wait until the page has finished its heavy work, so the slide does not stutter
+    const ready = new Promise((done) => {
+      if (document.readyState === 'complete') done();
+      else addEventListener('load', done, { once: true });
+      setTimeout(done, 1500);
+    });
+    ready.then(() => requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (!root.classList.contains('wipe-in')) return;          // already cleared
       wipe.style.transition = 'none';
-      wipe.classList.remove('leave');
-      void wipe.offsetWidth;
-      wipe.style.transition = '';
-    }, 700);
-  }));
-}
+      wipe.classList.add('leave');
+      root.classList.remove('wipe-in');
+      failsafe = setTimeout(reset, 1500);
+      if (!wipe.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return reset();
+      wipe.animate(                                             // runs off the main thread
+        [{ transform: 'translate3d(0,0,0)' }, { transform: 'translate3d(0,-100%,0)' }],
+        { duration: 850, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'backwards' }
+      ).onfinish = reset;
+    })));
+  }
 
-document.querySelectorAll('a[data-transition]').forEach((link) => {
-  link.addEventListener('click', (event) => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
-    event.preventDefault();
-    const url = link.href;
-    const name = link.dataset.label || link.textContent.replace('↗', '').trim();
-    label.textContent = name;
-    sessionStorage.setItem('wipe', '1');
-    sessionStorage.setItem('wipeLabel', name);
-    wipe.classList.add('cover');
-    setTimeout(() => { window.location.href = url; }, 600);
+  document.querySelectorAll('a[data-transition]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (link.pathname === location.pathname) return;      // same page: normal jump
+      e.preventDefault();
+      reset();
+      const name = link.dataset.label || link.textContent.replace('↗', '').trim();
+      text.textContent = name;
+      try {
+        sessionStorage.setItem('wipe', '1');
+        sessionStorage.setItem('wipeLabel', name);
+      } catch (_) {}
+      wipe.classList.add('cover');
+      going = setTimeout(() => { location.href = link.href; }, 750);
+      failsafe = setTimeout(reset, 5000);                   // page never arrived
+    });
   });
-});
 
-// Back/forward cache: make sure the panel isn't left covering the page
-window.addEventListener('pageshow', (e) => { if (e.persisted) wipe.classList.remove('cover'); });
+  // Back / Forward: never leave the panel over the page
+  addEventListener('pagehide', () => clearTimeout(failsafe));
+  addEventListener('pageshow', (e) => {
+    if (!e.persisted) return;
+    try { sessionStorage.removeItem('wipe'); } catch (_) {}
+    reset();
+  });
+})();

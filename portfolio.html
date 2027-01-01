@@ -1,6 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script>
+    // cover the page before it is first drawn; the timer frees it even if other scripts fail
+    try {
+      if (sessionStorage.getItem('wipe') === '1') {
+        sessionStorage.removeItem('wipe');
+        var d = document.documentElement;
+        d.dataset.wipeLabel = sessionStorage.getItem('wipeLabel') || '';
+        d.classList.add('wipe-in');
+        setTimeout(function () { d.classList.remove('wipe-in'); }, 3000);
+      }
+    } catch (e) {}
+  </script>
   <script>document.documentElement.classList.add("js")</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,6 +27,8 @@
   <link rel="stylesheet" href="brands-carousel.css">
 </head>
 <body class="portfolio-page" id="top">
+  <div class="page-wipe" aria-hidden="true"><span class="wipe-label"></span></div>
+  <script>document.querySelector('.wipe-label').textContent = document.documentElement.dataset.wipeLabel || '';</script>
   <div class="cursor" aria-hidden="true"></div>
   <div class="cursor-dot" aria-hidden="true"></div>
 
@@ -384,84 +398,120 @@
           </span>
           <span class="vr-dur">00:20</span>
         </button>
-        <button type="button" class="vr-item" data-cat="reels" data-src="assets/videos/dec - reel 1 (RSC).mp4" data-poster="assets/img/thumbs/dec-reel.jpg" data-title="December Reel · RSC" data-label="REEL" data-num="05" data-dur="00:24">
+        <button type="button" class="vr-item" data-cat="ai" data-src="assets/videos/lens-portrait.mp4" data-poster="assets/img/thumbs/lens-portrait.jpg" data-title="Lens Portrait" data-label="AI VIDEO" data-num="05" data-dur="00:16">
+          <span class="vr-thumb"><img src="assets/img/thumbs/lens-portrait.jpg" alt="" loading="lazy" decoding="async"><span class="vr-mini"></span></span>
+          <span class="vr-meta">
+            <span class="vr-badge ai">AI</span>
+            <span class="vr-title">Lens Portrait</span>
+            <span class="vr-sub"><b>05</b> AI VIDEO</span>
+          </span>
+          <span class="vr-dur">00:16</span>
+        </button>
+        <button type="button" class="vr-item" data-cat="ai" data-src="assets/videos/silhouette-story.mp4" data-poster="assets/img/thumbs/silhouette-story.jpg" data-title="Silhouette Story" data-label="AI VIDEO" data-num="06" data-dur="00:16">
+          <span class="vr-thumb"><img src="assets/img/thumbs/silhouette-story.jpg" alt="" loading="lazy" decoding="async"><span class="vr-mini"></span></span>
+          <span class="vr-meta">
+            <span class="vr-badge ai">AI</span>
+            <span class="vr-title">Silhouette Story</span>
+            <span class="vr-sub"><b>06</b> AI VIDEO</span>
+          </span>
+          <span class="vr-dur">00:16</span>
+        </button>
+        <button type="button" class="vr-item" data-cat="ai" data-src="assets/videos/social-media-intro.mp4" data-poster="assets/img/thumbs/social-media-intro.jpg" data-title="Social Media Intro" data-label="AI VIDEO" data-num="07" data-dur="00:48">
+          <span class="vr-thumb"><img src="assets/img/thumbs/social-media-intro.jpg" alt="" loading="lazy" decoding="async"><span class="vr-mini"></span></span>
+          <span class="vr-meta">
+            <span class="vr-badge ai">AI</span>
+            <span class="vr-title">Social Media Intro</span>
+            <span class="vr-sub"><b>07</b> AI VIDEO</span>
+          </span>
+          <span class="vr-dur">00:48</span>
+        </button>
+        <button type="button" class="vr-item" data-cat="ai" data-src="assets/videos/intro-tutorial.mp4" data-poster="assets/img/thumbs/intro-tutorial.jpg" data-title="Intro Video Tutorial" data-label="AI VIDEO" data-num="08" data-dur="00:50">
+          <span class="vr-thumb"><img src="assets/img/thumbs/intro-tutorial.jpg" alt="" loading="lazy" decoding="async"><span class="vr-mini"></span></span>
+          <span class="vr-meta">
+            <span class="vr-badge ai">AI</span>
+            <span class="vr-title">Intro Video Tutorial</span>
+            <span class="vr-sub"><b>08</b> AI VIDEO</span>
+          </span>
+          <span class="vr-dur">00:50</span>
+        </button>
+        <button type="button" class="vr-item" data-cat="reels" data-src="assets/videos/dec - reel 1 (RSC).mp4" data-poster="assets/img/thumbs/dec-reel.jpg" data-title="December Reel · RSC" data-label="REEL" data-num="09" data-dur="00:24">
           <span class="vr-thumb"><img src="assets/img/thumbs/dec-reel.jpg" alt="" loading="lazy" decoding="async"><span class="vr-mini"></span></span>
           <span class="vr-meta">
             <span class="vr-badge reels">REELS</span>
             <span class="vr-title">December Reel · RSC</span>
-            <span class="vr-sub"><b>05</b> REEL</span>
+            <span class="vr-sub"><b>09</b> REEL</span>
           </span>
           <span class="vr-dur">00:24</span>
         </button>
-        <button type="button" class="vr-item" data-cat="reels" data-src="assets/videos/embrace.mp4" data-poster="assets/img/thumbs/embrace.jpg" data-title="Embrace" data-label="REEL" data-num="06" data-dur="00:11">
+        <button type="button" class="vr-item" data-cat="reels" data-src="assets/videos/embrace.mp4" data-poster="assets/img/thumbs/embrace.jpg" data-title="Embrace" data-label="REEL" data-num="10" data-dur="00:11">
           <span class="vr-thumb"><img src="assets/img/thumbs/embrace.jpg" alt="" loading="lazy" decoding="async"><span class="vr-mini"></span></span>
           <span class="vr-meta">
             <span class="vr-badge reels">REELS</span>
             <span class="vr-title">Embrace</span>
-            <span class="vr-sub"><b>06</b> REEL</span>
+            <span class="vr-sub"><b>10</b> REEL</span>
           </span>
           <span class="vr-dur">00:11</span>
         </button>
-        <button type="button" class="vr-item" data-cat="reels" data-src="assets/videos/FLOWER (1).mov" data-poster="assets/img/thumbs/flower.jpg" data-title="Flower" data-label="REEL" data-num="07" data-dur="00:16">
+        <button type="button" class="vr-item" data-cat="reels" data-src="assets/videos/FLOWER (1).mov" data-poster="assets/img/thumbs/flower.jpg" data-title="Flower" data-label="REEL" data-num="11" data-dur="00:16">
           <span class="vr-thumb"><img src="assets/img/thumbs/flower.jpg" alt="" loading="lazy" decoding="async"><span class="vr-mini"></span></span>
           <span class="vr-meta">
             <span class="vr-badge reels">REELS</span>
             <span class="vr-title">Flower</span>
-            <span class="vr-sub"><b>07</b> REEL</span>
+            <span class="vr-sub"><b>11</b> REEL</span>
           </span>
           <span class="vr-dur">00:16</span>
         </button>
-        <button type="button" class="vr-item" data-cat="reels" data-src="assets/videos/The cool tones of white and grey create a sleek and sophisticated atmosphere that is perfect for (1).mp4" data-poster="assets/img/thumbs/cool-tones.jpg" data-title="Cool Tones" data-label="REEL" data-num="08" data-dur="00:30">
+        <button type="button" class="vr-item" data-cat="reels" data-src="assets/videos/The cool tones of white and grey create a sleek and sophisticated atmosphere that is perfect for (1).mp4" data-poster="assets/img/thumbs/cool-tones.jpg" data-title="Cool Tones" data-label="REEL" data-num="12" data-dur="00:30">
           <span class="vr-thumb"><img src="assets/img/thumbs/cool-tones.jpg" alt="" loading="lazy" decoding="async"><span class="vr-mini"></span></span>
           <span class="vr-meta">
             <span class="vr-badge reels">REELS</span>
             <span class="vr-title">Cool Tones</span>
-            <span class="vr-sub"><b>08</b> REEL</span>
+            <span class="vr-sub"><b>12</b> REEL</span>
           </span>
           <span class="vr-dur">00:30</span>
         </button>
-        <button type="button" class="vr-item" data-cat="interviews" data-src="assets/videos/interview-01.mp4" data-poster="assets/img/thumbs/interview-01.jpg" data-title="Interview 01" data-label="INTERVIEW" data-num="09" data-dur="02:16">
+        <button type="button" class="vr-item" data-cat="interviews" data-src="assets/videos/interview-01.mp4" data-poster="assets/img/thumbs/interview-01.jpg" data-title="Interview 01" data-label="INTERVIEW" data-num="13" data-dur="02:16">
           <span class="vr-thumb"><img src="assets/img/thumbs/interview-01.jpg" alt="" loading="lazy" decoding="async"><span class="vr-mini"></span></span>
           <span class="vr-meta">
             <span class="vr-badge int">INTERVIEWS</span>
             <span class="vr-title">Interview 01</span>
-            <span class="vr-sub"><b>09</b> INTERVIEW</span>
+            <span class="vr-sub"><b>13</b> INTERVIEW</span>
           </span>
           <span class="vr-dur">02:16</span>
         </button>
-        <button type="button" class="vr-item" data-cat="interviews" data-src="assets/videos/interview-02.mp4" data-poster="assets/img/thumbs/interview-02.jpg" data-title="Interview 02" data-label="INTERVIEW" data-num="10" data-dur="04:21">
+        <button type="button" class="vr-item" data-cat="interviews" data-src="assets/videos/interview-02.mp4" data-poster="assets/img/thumbs/interview-02.jpg" data-title="Interview 02" data-label="INTERVIEW" data-num="14" data-dur="04:21">
           <span class="vr-thumb"><img src="assets/img/thumbs/interview-02.jpg" alt="" loading="lazy" decoding="async"><span class="vr-mini"></span></span>
           <span class="vr-meta">
             <span class="vr-badge int">INTERVIEWS</span>
             <span class="vr-title">Interview 02</span>
-            <span class="vr-sub"><b>10</b> INTERVIEW</span>
+            <span class="vr-sub"><b>14</b> INTERVIEW</span>
           </span>
           <span class="vr-dur">04:21</span>
         </button>
-        <button type="button" class="vr-item" data-cat="interviews" data-src="assets/videos/interview-bryan-logue.mp4" data-poster="assets/img/thumbs/interview-bryan-logue.jpg" data-title="Bryan Logue · Masar Motors" data-label="INTERVIEW" data-num="11" data-dur="00:56">
+        <button type="button" class="vr-item" data-cat="interviews" data-src="assets/videos/interview-bryan-logue.mp4" data-poster="assets/img/thumbs/interview-bryan-logue.jpg" data-title="Bryan Logue · Masar Motors" data-label="INTERVIEW" data-num="15" data-dur="00:56">
           <span class="vr-thumb"><img src="assets/img/thumbs/interview-bryan-logue.jpg" alt="" loading="lazy" decoding="async"><span class="vr-mini"></span></span>
           <span class="vr-meta">
             <span class="vr-badge int">INTERVIEWS</span>
             <span class="vr-title">Bryan Logue · Masar Motors</span>
-            <span class="vr-sub"><b>11</b> INTERVIEW</span>
+            <span class="vr-sub"><b>15</b> INTERVIEW</span>
           </span>
           <span class="vr-dur">00:56</span>
         </button>
-        <button type="button" class="vr-item" data-cat="interviews" data-src="assets/videos/interview-andrew-cary.mp4" data-poster="assets/img/thumbs/interview-andrew-cary.jpg" data-title="Andrew John Cary · SNAAP" data-label="INTERVIEW" data-num="12" data-dur="01:22">
+        <button type="button" class="vr-item" data-cat="interviews" data-src="assets/videos/interview-andrew-cary.mp4" data-poster="assets/img/thumbs/interview-andrew-cary.jpg" data-title="Andrew John Cary · SNAAP" data-label="INTERVIEW" data-num="16" data-dur="01:22">
           <span class="vr-thumb"><img src="assets/img/thumbs/interview-andrew-cary.jpg" alt="" loading="lazy" decoding="async"><span class="vr-mini"></span></span>
           <span class="vr-meta">
             <span class="vr-badge int">INTERVIEWS</span>
             <span class="vr-title">Andrew John Cary · SNAAP</span>
-            <span class="vr-sub"><b>12</b> INTERVIEW</span>
+            <span class="vr-sub"><b>16</b> INTERVIEW</span>
           </span>
           <span class="vr-dur">01:22</span>
         </button>
-        <button type="button" class="vr-item" data-cat="interviews" data-src="assets/videos/interview-abdulaziz-alqahtani.mp4" data-poster="assets/img/thumbs/interview-abdulaziz-alqahtani.jpg" data-title="Abdulaziz Alqahtani · Snoonu" data-label="INTERVIEW" data-num="13" data-dur="01:17">
+        <button type="button" class="vr-item" data-cat="interviews" data-src="assets/videos/interview-abdulaziz-alqahtani.mp4" data-poster="assets/img/thumbs/interview-abdulaziz-alqahtani.jpg" data-title="Abdulaziz Alqahtani · Snoonu" data-label="INTERVIEW" data-num="17" data-dur="01:17">
           <span class="vr-thumb"><img src="assets/img/thumbs/interview-abdulaziz-alqahtani.jpg" alt="" loading="lazy" decoding="async"><span class="vr-mini"></span></span>
           <span class="vr-meta">
             <span class="vr-badge int">INTERVIEWS</span>
             <span class="vr-title">Abdulaziz Alqahtani · Snoonu</span>
-            <span class="vr-sub"><b>13</b> INTERVIEW</span>
+            <span class="vr-sub"><b>17</b> INTERVIEW</span>
           </span>
           <span class="vr-dur">01:17</span>
         </button>
@@ -474,72 +524,14 @@
 </section>
 
 <!-- graphic design -->
- <section class="gd" id="graphic-design" aria-labelledby="gd-title" data-reveal>
-  <div class="gd-shell">
-    <div class="gd-deco" aria-hidden="true">
-      <svg class="gd-circles" viewBox="0 0 300 200" fill="none"><circle cx="210" cy="60" r="72"/><circle cx="170" cy="96" r="52"/></svg>
-      <span class="gd-line"><i></i></span>
-      <span class="gd-dots"></span>
-    </div>
-    <header class="gd-head" data-reveal>
-      <span class="gd-bar"></span>
-      <div>
-        <span class="gd-kicker">SELECTED WORKS</span>
-        <h2 id="gd-title">GRAPHIC <span>DESIGN</span></h2>
-        <p class="gd-sub">A COLLECTION OF VISUAL STORIES</p>
-      </div>
-    </header>
-    <div class="gd-grid">
-      <figure class="gd-card c1" data-reveal style="--d:0ms">
-        <button type="button" class="gd-inner" data-full="assets/img/graph1.png" data-alt="Regency Halls — Book Your Space" aria-label="View Regency Halls — Book Your Space">
-          <img src="assets/img/graph1.png" alt="Regency Halls — Book Your Space" loading="lazy" decoding="async" style="object-position:center top">
-          <span class="gd-sheen" aria-hidden="true"></span>
-          <span class="gd-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></span>
-          <span class="gd-num"><b>01</b><i></i></span>
-        </button>
-      </figure>
-      <figure class="gd-card c2" data-reveal style="--d:70ms">
-        <button type="button" class="gd-inner" data-full="assets/img/graph2.png" data-alt="Regency Outlet — Arabic ad" aria-label="View Regency Outlet — Arabic ad">
-          <img src="assets/img/graph2.png" alt="Regency Outlet — Arabic ad" loading="lazy" decoding="async" style="object-position:center 12%">
-          <span class="gd-sheen" aria-hidden="true"></span>
-          <span class="gd-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></span>
-          <span class="gd-num"><b>02</b><i></i></span>
-        </button>
-      </figure>
-      <figure class="gd-card c3" data-reveal style="--d:140ms">
-        <button type="button" class="gd-inner" data-full="assets/img/graph3.png" data-alt="Regency Sealine Camp — Horse riding" aria-label="View Regency Sealine Camp — Horse riding">
-          <img src="assets/img/graph3.png" alt="Regency Sealine Camp — Horse riding" loading="lazy" decoding="async" style="object-position:center 34%">
-          <span class="gd-sheen" aria-hidden="true"></span>
-          <span class="gd-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></span>
-          <span class="gd-num"><b>03</b><i></i></span>
-        </button>
-      </figure>
-      <figure class="gd-card c4" data-reveal style="--d:210ms">
-        <button type="button" class="gd-inner" data-full="assets/img/graph4.png" data-alt="Hoy Punjab — Celebrate colours" aria-label="View Hoy Punjab — Celebrate colours">
-          <img src="assets/img/graph4.png" alt="Hoy Punjab — Celebrate colours" loading="lazy" decoding="async" style="object-position:center 45%">
-          <span class="gd-sheen" aria-hidden="true"></span>
-          <span class="gd-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></span>
-          <span class="gd-num"><b>04</b><i></i></span>
-        </button>
-      </figure>
-      <figure class="gd-card c5" data-reveal style="--d:280ms">
-        <button type="button" class="gd-inner" data-full="assets/img/graph5.png" data-alt="Hoy Punjab — Combo offer" aria-label="View Hoy Punjab — Combo offer">
-          <img src="assets/img/graph5.png" alt="Hoy Punjab — Combo offer" loading="lazy" decoding="async" style="object-position:center 45%">
-          <span class="gd-sheen" aria-hidden="true"></span>
-          <span class="gd-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></span>
-          <span class="gd-num"><b>05</b><i></i></span>
-        </button>
-      </figure>
-      <figure class="gd-card c6" data-reveal style="--d:350ms">
-        <button type="button" class="gd-inner" data-full="assets/img/graph6.png" data-alt="Regency Sealine Camp — Birthday month" aria-label="View Regency Sealine Camp — Birthday month">
-          <img src="assets/img/graph6.png" alt="Regency Sealine Camp — Birthday month" loading="lazy" decoding="async" style="object-position:center 38%">
-          <span class="gd-sheen" aria-hidden="true"></span>
-          <span class="gd-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></span>
-          <span class="gd-num"><b>06</b><i></i></span>
-        </button>
-      </figure>
-    </div>
+ <section class="gd" id="graphic-design" aria-roledescription="carousel" aria-label="Graphic design">
+  <h2 class="gd-title">GRAPHIC <span>DESIGN</span></h2>
+  <div class="gd-stage" tabindex="0" aria-label="Drag, swipe or use the arrow keys"></div>
+  <div class="gd-bar">
+    <button class="gd-btn" type="button" data-step="-1" aria-label="Previous design">&#8592;</button>
+    <button class="gd-btn gd-next" type="button" data-step="1" aria-label="Next design">&#8594;</button>
   </div>
+  <dialog class="gd-view" aria-label="Design"><button type="button" class="gd-close" aria-label="Close">&#215;</button><img alt=""></dialog>
 </section>
 
 
@@ -900,7 +892,6 @@
   </div>
 
 
-  <div class="page-wipe" aria-hidden="true"><span class="wipe-label"></span></div>
   <script src="script.js"></script>
   <script src="transition.js"></script>
   <script src="portfolio.js"></script>

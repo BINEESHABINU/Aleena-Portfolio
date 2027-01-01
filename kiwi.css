@@ -9,13 +9,13 @@ body{background:#FBF2DC;color:#42261C;font-family:'Schibsted Grotesk',system-ui,
 .hi{font-weight:900;letter-spacing:.14em;font-size:clamp(12px,1.2vw,20px)}
 h1{font-size:min(7.6vw,17vh);font-weight:900;line-height:1.05;letter-spacing:-.02em}
 .slice{display:inline-block;width:.22em;height:.22em;margin-left:.05em;border-radius:50%;background:radial-gradient(#f4f1d0 0 24%,transparent 25%),repeating-conic-gradient(#A4D63F 0 26deg,#7fae2a 26deg 30deg);border:.022em solid #7a4a24}
-.intro{font-size:clamp(13px,1vw,21px);line-height:1.5;}
+.intro{font-size:clamp(13px,1.3vw,21px);line-height:1.5;max-width:28ch}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(12px,3vh,28px)}
 .btns a{padding:.75em 1.35em;border-radius:40px;border:2px solid #42261C;color:#42261C;text-decoration:none;font-weight:600;font-size:clamp(13px,1.1vw,17px);transition:transform .2s,box-shadow .2s}
 .btns a:hover{transform:translateY(-3px);box-shadow:0 10px 22px #42261c2e}
 .btns .g{background:#A4D63F;border-color:#A4D63F}.btns .d{background:#42261C;color:#FBF2DC}
 .wrap{position:absolute;right:0;bottom:0;width:min(100%,(100vh - 70px)*16/9);width:min(100%,(100svh - 70px)*16/9)}
-#stage{position:relative;aspect-ratio:14/8;cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#stage{position:relative;aspect-ratio:16/9;cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 #stage img,#stage canvas{position:absolute;inset:0;width:100%;height:100%}
 #label{position:absolute;translate:-50%;background:#A4D63F;border-radius:30px;padding:.4em .9em;font-size:clamp(11px,1.2vw,17px);white-space:nowrap;pointer-events:none}
 /* phones and upright tablets: text first, picture below */
@@ -28,7 +28,6 @@ h1{font-size:min(7.6vw,17vh);font-weight:900;line-height:1.05;letter-spacing:-.0
   #stage{width:150%;margin-left:-50%}
 }
 /* resume viewer and page wipe in the new colours */
-.page-wipe{background:#42261C}.page-wipe::after{background:#A4D63F}
 .rv-panel{background:#42261C}.rv-body{background:#2e1a13}
 .rv-title small{color:#A4D63F}
 .rv-btn.primary,.rv-btn.primary:hover{background:#A4D63F;border-color:#A4D63F;color:#42261C}

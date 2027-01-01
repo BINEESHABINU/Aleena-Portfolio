@@ -1,9 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script>
+    // cover the page before it is first drawn; the timer frees it even if other scripts fail
+    try {
+      if (sessionStorage.getItem('wipe') === '1') {
+        sessionStorage.removeItem('wipe');
+        var d = document.documentElement;
+        d.dataset.wipeLabel = sessionStorage.getItem('wipeLabel') || '';
+        d.classList.add('wipe-in');
+        setTimeout(function () { d.classList.remove('wipe-in'); }, 3000);
+      }
+    } catch (e) {}
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aleena Portfolio</title>
+  <title>Aleena — Creative Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="transition.css">
@@ -11,6 +23,8 @@
   <link rel="stylesheet" href="kiwi.css">
 </head>
 <body>
+  <div class="page-wipe" aria-hidden="true"><span class="wipe-label"></span></div>
+  <script>document.querySelector('.wipe-label').textContent = document.documentElement.dataset.wipeLabel || '';</script>
   <nav class="menu" aria-label="Main navigation">
     <a href="#home">HOME</a>
     <a href="portfolio.html" data-transition data-label="Portfolio">PORTFOLIO</a>
@@ -21,7 +35,7 @@
     <div class="copy">
       <p class="hi">HI, I'M</p>
       <h1>Aleena<span class="slice"></span></h1>
-      <p class="intro">Blending creativity with strategy to develop social media content that tells compelling stories, builds communities, and supports brand growth.</p>
+      <p class="intro">I create social media content that tells stories and grows brands.</p>
       <div class="btns">
         <a class="g" href="portfolio.html" data-transition data-label="Portfolio">View portfolio ↗</a>
         <a class="d" id="resumeBtn" href="assets/resume/Aleena_Vahab_CV.pdf">Resume</a>
@@ -33,7 +47,6 @@
       <canvas width="1920" height="1080"></canvas><b id="label" hidden></b>
     </div></div>
   </main>
-  <div class="page-wipe" aria-hidden="true"><span class="wipe-label"></span></div>
   <script src="transition.js"></script>
   <script src="resume.js"></script>
   <script src="kiwi.js"></script>
