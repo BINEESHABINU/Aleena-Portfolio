@@ -262,9 +262,9 @@ h1 span { color: #777; }
   background:
     radial-gradient(
       circle,
-     rgb(255 80 50 / 35%) ,
-      rgb(255 80 50 / 35%),
-      rgb(255 80 50 / 35%) 42%,
+     rgb(164 214 63 / 35%) ,
+      rgb(164 214 63 / 35%),
+      rgb(164 214 63 / 35%) 42%,
       rgba(0, 10, 60, .2) 65%,
       transparent 75%
     );
@@ -407,10 +407,10 @@ h1 span { color: #777; }
 
   display: block;
 
-  background: rgb(255 80 50 / 35%);
+  background: rgb(164 214 63 / 35%);
 
   box-shadow:
-   rgb(255 80 50 / 35%);
+   rgb(164 214 63 / 35%);
 }
 
 
@@ -1344,8 +1344,8 @@ font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
   background:
     radial-gradient(
       circle,
-      rgb(255 80 50 / 35%) 0%,
-      rgb(255 80 50 / 18%) 35%,
+      rgb(164 214 63 / 35%) 0%,
+      rgb(164 214 63 / 18%) 35%,
       transparent 70%
     );
 
@@ -1367,13 +1367,13 @@ font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
   transform: translateY(-2px);
 
   border-color:
-    rgb(255 80 50 / 45%);
+    rgb(164 214 63 / 45%);
 
   background:
-    rgb(255 80 50 / 4%);
+    rgb(164 214 63 / 4%);
 
   box-shadow:
-    0 8px 25px rgb(255 80 50 / 10%);
+    0 8px 25px rgb(164 214 63 / 10%);
 }
 
 
@@ -1622,10 +1622,10 @@ font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     scale(1.04);
 
   background:
-    rgb(255 80 50 / 12%);
+    rgb(164 214 63 / 12%);
 
   box-shadow:
-    0 5px 16px rgb(255 80 50 / 18%);
+    0 5px 16px rgb(164 214 63 / 18%);
 }
 
 

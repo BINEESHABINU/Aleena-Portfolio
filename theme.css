@@ -1,7 +1,7 @@
 /* ===== Red-gradient hero theme (added on top of style.css — original files untouched) ===== */
 :root { --muted: rgba(255,255,255,.84); --line: rgba(255,255,255,.18); }
 
-body { background: linear-gradient(135deg, #ff2b00 0%, #e4260d 48%, #e5407c 100%) fixed; }
+body { background: linear-gradient(135deg, #96d615 0%, #a4e423 48%, #b4e550 100%) fixed; }
 
 /* floating pill nav, centered */
 .site-header { background: transparent; border-bottom: 0; backdrop-filter: none; }
@@ -50,8 +50,8 @@ h1 span {
   font-size: clamp(3.6rem, 8.5vw, 7.5rem); line-height: 1.12; text-shadow: 0 6px 24px rgba(0,0,0,.18);
 }
 .intro { color: #fff; font-weight: 600; max-width: 400px; margin-top: 18px; font-size: clamp(.95rem, 1.15vw, 1.1rem); }
-.primary { background: rgba(255,255,255,.92); border-color: rgba(255,255,255,.92); color: #d9361f; box-shadow: 0 10px 28px rgba(0,0,0,.18); }
-.secondary { background: rgba(255,80,50,.35); border: 1.5px solid rgba(255,255,255,.85); color: #fff; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; backdrop-filter: blur(6px); }
+.primary { background: rgba(255,255,255,.92); border-color: rgba(255,255,255,.92); color: #a1d932; box-shadow: 0 10px 28px rgba(0,0,0,.18); }
+.secondary { background: rgba(163,214,59,.35); border: 1.5px solid rgba(255,255,255,.85); color: #fff; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; backdrop-filter: blur(6px); }
 
 /* other sections on the new background */
 .eyebrow, .tag { color: rgba(255,255,255,.75); }

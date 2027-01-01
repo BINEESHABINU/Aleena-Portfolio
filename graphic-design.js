@@ -2,18 +2,22 @@
   /* EDIT HERE: one line per design. name = not shown on the page, only for Google and screen readers. bg = dark background colour for that design. */
   var DESIGNS = [
     { img: "assets/img/design/pearl-gray.webp", name: "Primzee - Pearl Gray", bg: "#14161a" },
-    { img: "assets/img/design/all-eyes.webp", name: "Primzee - All eyes on Primzee", bg: "#2a2118" },
+    { img: "assets/img/design/all-eyes.webp", name: "Primzee - All eyes on Primzee", bg: "#242a18" },
     { img: "assets/img/design/your-shade.webp", name: "Primzee - Your shade, your rules", bg: "#1d1220" },
     { img: "assets/img/design/colour-family.webp", name: "Primzee - Find your colour family", bg: "#0c0b0a" },
-    { img: "assets/img/design/see-clearly.webp", name: "Primzee - See it clearly", bg: "#16100c" },
+    { img: "assets/img/design/see-clearly.webp", name: "Primzee - See it clearly", bg: "#13160c" },
     { img: "assets/img/design/vivid-focus.webp", name: "Primzee - Vivid focus", bg: "#101010" },
-    { img: "assets/img/design/golden-honey.webp", name: "Primzee - Golden Honey", bg: "#241505" }
+    { img: "assets/img/design/golden-honey.webp", name: "Primzee - Golden Honey", bg: "#1b2408" },
+    { img: "assets/img/design/graph1.webp", name: "Campaign design 1", bg: "#101010" },
+    { img: "assets/img/design/graph2.webp", name: "Campaign design 2", bg: "#101010" },
+    { img: "assets/img/design/graph4.webp", name: "Campaign design 4", bg: "#101010" },
+    { img: "assets/img/design/graph5.webp", name: "Campaign design 5", bg: "#101010" }
   ];
 
   var root = document.getElementById("graphic-design"), stage = root.querySelector(".gd-stage"),
       view = root.querySelector(".gd-view"), n = DESIGNS.length,
       calm = matchMedia("(prefers-reduced-motion: reduce)"),
-      pos = 0, target = 0, active = -1, raf = 0, drag = null, moved = false, blanks = ["#3a1710", "#262020", "#5a1d12"];
+      pos = 0, target = 0, active = -1, raf = 0, drag = null, moved = false, blanks = ["#2d3a14", "#262020", "#445a19"];
 
   var cards = DESIGNS.map(function (d, i) {
     var c = document.createElement("button");

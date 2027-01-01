@@ -1,7 +1,7 @@
 /* Page transition: a panel sweeps up over the page, then the next page loads and the panel sweeps away */
 .page-wipe {
   position: fixed; inset: 0; z-index: 9999; pointer-events: none;
-  background: #42261C; transform: translateY(100%); visibility: hidden;
+  background: #0a0a0a; transform: translateY(100%); visibility: hidden;
   transition: transform .7s cubic-bezier(.65, 0, .35, 1);
   will-change: transform; backface-visibility: hidden;
 }

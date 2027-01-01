@@ -75,6 +75,7 @@
     player.play().catch(() => {});          // if blocked, the controls stay for a second tap
     requestAnimationFrame(() => { box.scrollIntoView({ block: 'center', behavior: 'smooth' }); update(); });
   }
+  select(items[0], false);
   items.forEach((it) => it.addEventListener('click', () => (small.matches ? openInline(it) : select(it, true))));
   filters.forEach((f) => f.addEventListener('click', closeInline));
   small.addEventListener('change', closeInline);
